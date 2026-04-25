@@ -1,0 +1,40 @@
+======================================================================
+               IDSP OUTBREAK FORECASTING MODEL REPORT
+======================================================================
+ Model       : XGBoost
+ Trained At  : 2026-04-25T04:03:52.785872
+ Train Years : 2009–2023
+ Test Years  : 2025–2025
+ Python      : 3.14.3
+ XGBoost     : 3.2.0  (log1p + reg:squarederror)
+----------------------------------------------------------------------
+ 1. REGRESSION SCORES (Test Set)
+    R² (log-scale) ★     : 0.7142
+    R² (original-scale)  : 0.7236
+    MAE ★ PRIMARY ★      : 0.7589
+    RMSE                 : 1.4295
+    MAPE                 : 51.6%
+    Directional Accuracy : 64.92%
+
+ 2. WALK-FORWARD CV (5 Folds)
+    Fold 1 (Val 2018): MAE=0.6220  RMSE=1.5192  MAPE=59.60%  R²=0.4657
+    Fold 2 (Val 2019): MAE=0.6489  RMSE=1.5012  MAPE=64.49%  R²=0.5083
+    Fold 3 (Val 2020): MAE=0.3875  RMSE=0.8804  MAPE=66.03%  R²=0.3913
+    Fold 4 (Val 2021): MAE=0.3911  RMSE=0.8301  MAPE=68.54%  R²=0.3567
+    Fold 5 (Val 2022): MAE=0.3944  RMSE=0.8972  MAPE=66.49%  R²=0.4066
+    MEAN: MAE=0.4887  RMSE=1.1256  R²=0.4257
+
+ 3. VS. NAIVE BASELINE (lag-1 predictor)
+    Naive MAE: 0.8467  |  XGBoost MAE: 0.7589
+    Improvement: 10.4%  (XGBoost wins)
+
+ 4. ALERT QUALITY
+    Recall ★ PRIMARY ★ : 0.8301
+    Precision          : 0.7277
+    F1                 : 0.7755
+    False Alarm Rate   : 11.19%
+
+ 5. CONFIDENCE BANDS
+    Coverage rate  : 0.903  (target 0.90)
+    Avg band width : 2.93
+======================================================================

@@ -1,0 +1,40 @@
+======================================================================
+               IDSP OUTBREAK FORECASTING MODEL REPORT
+======================================================================
+ Model       : LSTM
+ Trained At  : 2026-04-25T04:06:17.898428
+ Train Years : 2009–2023
+ Test Years  : 2025–2025
+ Python      : 3.14.3
+ PyTorch     : 2.11.0+cpu  (scaled + per-disease sequences + softplus)
+----------------------------------------------------------------------
+ 1. REGRESSION SCORES (Test Set)
+    R² (log-scale) ★     : 0.7083
+    R² (original-scale)  : 0.6249
+    MAE ★ PRIMARY ★      : 0.8011
+    RMSE                 : 1.6039
+    MAPE                 : 54.9%
+    Directional Accuracy : 56.57%
+
+ 2. WALK-FORWARD CV (5 Folds)
+    Fold 1 (Val 2018): MAE=0.7285  RMSE=1.6053  MAPE=64.02%  R²=0.4605
+    Fold 2 (Val 2019): MAE=0.6792  RMSE=1.4415  MAPE=64.97%  R²=0.5647
+    Fold 3 (Val 2020): MAE=0.4060  RMSE=0.8627  MAPE=63.49%  R²=0.1866
+    Fold 4 (Val 2021): MAE=0.4298  RMSE=0.8364  MAPE=62.89%  R²=0.3559
+    Fold 5 (Val 2022): MAE=0.4452  RMSE=0.9303  MAPE=63.91%  R²=0.4400
+    MEAN: MAE=0.5378  RMSE=1.1352  R²=0.4015
+
+ 3. VS. NAIVE BASELINE (lag-1 predictor)
+    Naive MAE: 0.8467  |  LSTM MAE: 0.8011
+    Improvement: 5.4%  (LSTM wins)
+
+ 4. ALERT QUALITY
+    Recall ★ PRIMARY ★ : 0.8073
+    Precision          : 0.7526
+    F1                 : 0.7790
+    False Alarm Rate   : 9.81%
+
+ 5. CONFIDENCE BANDS
+    Coverage rate  : 0.909  (target 0.90)
+    Avg band width : 3.12
+======================================================================

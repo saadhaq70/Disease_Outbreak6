@@ -1,0 +1,40 @@
+======================================================================
+               IDSP OUTBREAK FORECASTING MODEL REPORT
+======================================================================
+ Model       : GRU
+ Trained At  : 2026-04-25T04:10:36.986963
+ Train Years : 2009–2023
+ Test Years  : 2025–2025
+ Python      : 3.14.3
+ PyTorch     : 2.11.0+cpu  (scaled + per-disease sequences + softplus)
+----------------------------------------------------------------------
+ 1. REGRESSION SCORES (Test Set)
+    R² (log-scale) ★     : 0.7107
+    R² (original-scale)  : 0.6364
+    MAE ★ PRIMARY ★      : 0.7844
+    RMSE                 : 1.5792
+    MAPE                 : 56.6%
+    Directional Accuracy : 52.22%
+
+ 2. WALK-FORWARD CV (5 Folds)
+    Fold 1 (Val 2018): MAE=0.6825  RMSE=1.5552  MAPE=68.46%  R²=0.4936
+    Fold 2 (Val 2019): MAE=0.6281  RMSE=1.4196  MAPE=63.84%  R²=0.5778
+    Fold 3 (Val 2020): MAE=0.3811  RMSE=0.8708  MAPE=70.23%  R²=0.1713
+    Fold 4 (Val 2021): MAE=0.4156  RMSE=0.8452  MAPE=70.20%  R²=0.3423
+    Fold 5 (Val 2022): MAE=0.4681  RMSE=0.9460  MAPE=62.18%  R²=0.4208
+    MEAN: MAE=0.5151  RMSE=1.1274  R²=0.4012
+
+ 3. VS. NAIVE BASELINE (lag-1 predictor)
+    Naive MAE: 0.8467  |  GRU MAE: 0.7844
+    Improvement: 7.4%  (GRU wins)
+
+ 4. ALERT QUALITY
+    Recall ★ PRIMARY ★ : 0.7654
+    Precision          : 0.7851
+    F1                 : 0.7751
+    False Alarm Rate   : 7.75%
+
+ 5. CONFIDENCE BANDS
+    Coverage rate  : 0.909  (target 0.90)
+    Avg band width : 3.15
+======================================================================

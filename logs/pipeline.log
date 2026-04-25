@@ -1,0 +1,586 @@
+2026-04-22 18:56:15,807 - INFO - Loaded 16621 rows from data\cleaned\idsp_clean.csv
+2026-04-22 18:56:15,828 - INFO - State series: 12580 rows
+2026-04-22 18:56:15,852 - INFO - State series saved to data\processed\state_features.csv
+2026-04-22 18:56:15,859 - INFO - National series: 5005 rows | 22 diseases | years 2009�2025
+2026-04-22 18:56:15,889 - INFO - After completing index: 18986 rows
+2026-04-22 18:56:15,927 - INFO - Adding temporal features...
+2026-04-22 18:56:15,931 - INFO - Adding lag features...
+2026-04-22 18:56:15,943 - INFO - Adding rolling statistics...
+2026-04-22 18:56:15,996 - INFO - Adding ewma features...
+2026-04-22 18:56:16,013 - INFO - Adding trend features...
+2026-04-22 18:56:16,026 - INFO - Adding historical baselines...
+2026-04-22 18:56:16,594 - INFO - Adding consecutive rising...
+2026-04-22 18:56:16,605 - INFO - Adding advanced epidemiological...
+2026-04-22 18:56:16,926 - INFO - Advanced epidemiological features added. Shape: 18986 � 82
+2026-04-22 18:56:16,927 - INFO - Adding kaggle features...
+2026-04-22 18:56:16,949 - INFO - Dropped 22 warm-up rows (all lag features NaN)
+2026-04-22 18:56:17,675 - INFO - Feature matrix saved to data\processed\features.csv  (shape: 18964 � 85)
+2026-04-22 18:56:17,675 - INFO - ============================================================
+2026-04-22 18:56:17,676 - INFO - FEATURE ENGINEERING SUMMARY
+2026-04-22 18:56:17,676 - INFO -   Rows            : 18964
+2026-04-22 18:56:17,676 - INFO -   Feature count   : 78
+2026-04-22 18:56:17,677 - INFO -   Diseases        : 22
+2026-04-22 18:56:17,677 - INFO -   Year range      : 2009�2025
+2026-04-22 18:56:17,677 - INFO -   Lag windows     : [1, 2, 3, 4, 8, 12, 26, 52]
+2026-04-22 18:56:17,678 - INFO - ============================================================
+2026-04-22 19:29:10,966 | INFO | models | Loaded features: 18964 rows, 22 diseases
+2026-04-22 19:29:10,967 | INFO | models | ==================================================
+2026-04-22 19:29:10,967 | INFO | models | Training XGBoost (count:poisson) ...
+2026-04-22 19:29:11,154 | INFO | models | Optimizing XGBoost with Optuna (100 trials, log1p target)...
+2026-04-22 19:31:22,215 | INFO | models | Best XGB Params: {'n_estimators': 820, 'max_depth': 3, 'learning_rate': 0.039970444043632425, 'subsample': 0.7468606177502076, 'colsample_bytree': 0.3085340960081237, 'min_child_weight': 21, 'gamma': 0.0279893077435288, 'reg_alpha': 4.98963956394329, 'reg_lambda': 33.99965164252537, 'objective': 'reg:squarederror', 'random_state': 42, 'tree_method': 'hist', 'early_stopping_rounds': 100, 'eval_metric': 'mae'}
+2026-04-22 19:31:28,379 | INFO | models | XGBoost saved → D:\Disease_Outbreak\idsp_surveillance\models\xgb_bundle.pkl  (MAE=0.768)
+2026-04-22 19:31:28,404 | INFO | models | Report saved → reports\xgb_report.txt
+2026-04-22 19:31:28,765 | INFO | models | Plot saved → plots\xgboost\Acute_Diarrheal_Disease_prediction_vs_actual.png
+2026-04-22 19:31:28,958 | INFO | models | Plot saved → plots\xgboost\Acute_Flaccid_Paralysis_prediction_vs_actual.png
+2026-04-22 19:31:29,144 | INFO | models | Plot saved → plots\xgboost\Acute_Respiratory_Infection_prediction_vs_actual.png
+2026-04-22 19:31:29,325 | INFO | models | Plot saved → plots\xgboost\COVID-19_prediction_vs_actual.png
+2026-04-22 19:31:29,513 | INFO | models | Plot saved → plots\xgboost\Chickenpox_prediction_vs_actual.png
+2026-04-22 19:31:29,704 | INFO | models | Plot saved → plots\xgboost\Chikungunya_prediction_vs_actual.png
+2026-04-22 19:31:29,898 | INFO | models | Plot saved → plots\xgboost\Cholera_prediction_vs_actual.png
+2026-04-22 19:31:30,082 | INFO | models | Plot saved → plots\xgboost\Dengue_prediction_vs_actual.png
+2026-04-22 19:31:30,262 | INFO | models | Plot saved → plots\xgboost\Diphtheria_prediction_vs_actual.png
+2026-04-22 19:31:30,456 | INFO | models | Plot saved → plots\xgboost\Encephalitis_prediction_vs_actual.png
+2026-04-22 19:31:30,635 | INFO | models | Plot saved → plots\xgboost\Fever_of_Unknown_Origin_prediction_vs_actual.png
+2026-04-22 19:31:30,822 | INFO | models | Plot saved → plots\xgboost\Food_Poisoning_prediction_vs_actual.png
+2026-04-22 19:31:31,003 | INFO | models | Plot saved → plots\xgboost\Hepatitis_prediction_vs_actual.png
+2026-04-22 19:31:31,256 | INFO | models | Plot saved → plots\xgboost\Influenza_prediction_vs_actual.png
+2026-04-22 19:31:31,439 | INFO | models | Plot saved → plots\xgboost\Leptospirosis_prediction_vs_actual.png
+2026-04-22 19:31:31,619 | INFO | models | Plot saved → plots\xgboost\Malaria_prediction_vs_actual.png
+2026-04-22 19:31:31,805 | INFO | models | Plot saved → plots\xgboost\Measles_prediction_vs_actual.png
+2026-04-22 19:31:31,984 | INFO | models | Plot saved → plots\xgboost\Meningitis_prediction_vs_actual.png
+2026-04-22 19:31:32,163 | INFO | models | Plot saved → plots\xgboost\Other_prediction_vs_actual.png
+2026-04-22 19:31:32,342 | INFO | models | Plot saved → plots\xgboost\Pertussis_prediction_vs_actual.png
+2026-04-22 19:31:32,574 | INFO | models | Plot saved → plots\xgboost\Scrub_Typhus_prediction_vs_actual.png
+2026-04-22 19:31:32,808 | INFO | models | Plot saved → plots\xgboost\Typhoid_prediction_vs_actual.png
+2026-04-22 19:31:32,809 | INFO | models | ==================================================
+2026-04-22 19:31:32,809 | INFO | models | Training LightGBM (poisson) ...
+2026-04-22 19:31:32,934 | INFO | models | Optimizing LightGBM with Optuna (100 trials, log1p target)...
+2026-04-22 19:32:58,966 | INFO | models | Best LGBM Params: {'n_estimators': 2814, 'max_depth': 3, 'num_leaves': 47, 'learning_rate': 0.021601175837284426, 'subsample': 0.8456513960189022, 'colsample_bytree': 0.35434660417937947, 'min_child_samples': 12, 'reg_alpha': 0.539802474584542, 'reg_lambda': 3.639196291860536, 'objective': 'regression', 'random_state': 42, 'n_jobs': -1, 'verbose': -1}
+2026-04-22 19:33:02,399 | INFO | models | LightGBM saved → D:\Disease_Outbreak\idsp_surveillance\models\lgbm_bundle.pkl  (MAE=0.776)
+2026-04-22 19:33:02,422 | INFO | models | Report saved → reports\lgbm_report.txt
+2026-04-22 19:33:02,663 | INFO | models | Plot saved → plots\lightgbm\Acute_Diarrheal_Disease_prediction_vs_actual.png
+2026-04-22 19:33:02,854 | INFO | models | Plot saved → plots\lightgbm\Acute_Flaccid_Paralysis_prediction_vs_actual.png
+2026-04-22 19:33:03,043 | INFO | models | Plot saved → plots\lightgbm\Acute_Respiratory_Infection_prediction_vs_actual.png
+2026-04-22 19:33:03,223 | INFO | models | Plot saved → plots\lightgbm\COVID-19_prediction_vs_actual.png
+2026-04-22 19:33:03,409 | INFO | models | Plot saved → plots\lightgbm\Chickenpox_prediction_vs_actual.png
+2026-04-22 19:33:03,602 | INFO | models | Plot saved → plots\lightgbm\Chikungunya_prediction_vs_actual.png
+2026-04-22 19:33:03,795 | INFO | models | Plot saved → plots\lightgbm\Cholera_prediction_vs_actual.png
+2026-04-22 19:33:03,981 | INFO | models | Plot saved → plots\lightgbm\Dengue_prediction_vs_actual.png
+2026-04-22 19:33:04,162 | INFO | models | Plot saved → plots\lightgbm\Diphtheria_prediction_vs_actual.png
+2026-04-22 19:33:04,342 | INFO | models | Plot saved → plots\lightgbm\Encephalitis_prediction_vs_actual.png
+2026-04-22 19:33:04,523 | INFO | models | Plot saved → plots\lightgbm\Fever_of_Unknown_Origin_prediction_vs_actual.png
+2026-04-22 19:33:04,711 | INFO | models | Plot saved → plots\lightgbm\Food_Poisoning_prediction_vs_actual.png
+2026-04-22 19:33:04,997 | INFO | models | Plot saved → plots\lightgbm\Hepatitis_prediction_vs_actual.png
+2026-04-22 19:33:05,197 | INFO | models | Plot saved → plots\lightgbm\Influenza_prediction_vs_actual.png
+2026-04-22 19:33:05,382 | INFO | models | Plot saved → plots\lightgbm\Leptospirosis_prediction_vs_actual.png
+2026-04-22 19:33:05,563 | INFO | models | Plot saved → plots\lightgbm\Malaria_prediction_vs_actual.png
+2026-04-22 19:33:05,752 | INFO | models | Plot saved → plots\lightgbm\Measles_prediction_vs_actual.png
+2026-04-22 19:33:05,932 | INFO | models | Plot saved → plots\lightgbm\Meningitis_prediction_vs_actual.png
+2026-04-22 19:33:06,111 | INFO | models | Plot saved → plots\lightgbm\Other_prediction_vs_actual.png
+2026-04-22 19:33:06,290 | INFO | models | Plot saved → plots\lightgbm\Pertussis_prediction_vs_actual.png
+2026-04-22 19:33:06,491 | INFO | models | Plot saved → plots\lightgbm\Scrub_Typhus_prediction_vs_actual.png
+2026-04-22 19:33:06,686 | INFO | models | Plot saved → plots\lightgbm\Typhoid_prediction_vs_actual.png
+2026-04-22 19:33:06,686 | INFO | models | ==================================================
+2026-04-22 19:33:06,686 | INFO | models | Training Two-Stage Hurdle (classifier x Poisson) ...
+2026-04-22 19:33:08,447 | INFO | models | TwoStage Optimal Threshold: 0.0371
+2026-04-22 19:33:13,246 | INFO | models | Two-Stage saved → D:\Disease_Outbreak\idsp_surveillance\models\twostage_bundle.pkl  (MAE=0.785)
+2026-04-22 19:33:13,269 | INFO | models | Report saved → reports\twostage_report.txt
+2026-04-22 19:33:13,507 | INFO | models | Plot saved → plots\twostage\Acute_Diarrheal_Disease_prediction_vs_actual.png
+2026-04-22 19:33:13,715 | INFO | models | Plot saved → plots\twostage\Acute_Flaccid_Paralysis_prediction_vs_actual.png
+2026-04-22 19:33:13,913 | INFO | models | Plot saved → plots\twostage\Acute_Respiratory_Infection_prediction_vs_actual.png
+2026-04-22 19:33:14,106 | INFO | models | Plot saved → plots\twostage\COVID-19_prediction_vs_actual.png
+2026-04-22 19:33:14,292 | INFO | models | Plot saved → plots\twostage\Chickenpox_prediction_vs_actual.png
+2026-04-22 19:33:14,491 | INFO | models | Plot saved → plots\twostage\Chikungunya_prediction_vs_actual.png
+2026-04-22 19:33:14,686 | INFO | models | Plot saved → plots\twostage\Cholera_prediction_vs_actual.png
+2026-04-22 19:33:14,875 | INFO | models | Plot saved → plots\twostage\Dengue_prediction_vs_actual.png
+2026-04-22 19:33:15,061 | INFO | models | Plot saved → plots\twostage\Diphtheria_prediction_vs_actual.png
+2026-04-22 19:33:15,245 | INFO | models | Plot saved → plots\twostage\Encephalitis_prediction_vs_actual.png
+2026-04-22 19:33:15,424 | INFO | models | Plot saved → plots\twostage\Fever_of_Unknown_Origin_prediction_vs_actual.png
+2026-04-22 19:33:15,614 | INFO | models | Plot saved → plots\twostage\Food_Poisoning_prediction_vs_actual.png
+2026-04-22 19:33:15,813 | INFO | models | Plot saved → plots\twostage\Hepatitis_prediction_vs_actual.png
+2026-04-22 19:33:16,048 | INFO | models | Plot saved → plots\twostage\Influenza_prediction_vs_actual.png
+2026-04-22 19:33:16,243 | INFO | models | Plot saved → plots\twostage\Leptospirosis_prediction_vs_actual.png
+2026-04-22 19:33:16,430 | INFO | models | Plot saved → plots\twostage\Malaria_prediction_vs_actual.png
+2026-04-22 19:33:16,661 | INFO | models | Plot saved → plots\twostage\Measles_prediction_vs_actual.png
+2026-04-22 19:33:16,838 | INFO | models | Plot saved → plots\twostage\Meningitis_prediction_vs_actual.png
+2026-04-22 19:33:17,018 | INFO | models | Plot saved → plots\twostage\Other_prediction_vs_actual.png
+2026-04-22 19:33:17,196 | INFO | models | Plot saved → plots\twostage\Pertussis_prediction_vs_actual.png
+2026-04-22 19:33:17,392 | INFO | models | Plot saved → plots\twostage\Scrub_Typhus_prediction_vs_actual.png
+2026-04-22 19:33:17,629 | INFO | models | Plot saved → plots\twostage\Typhoid_prediction_vs_actual.png
+2026-04-22 19:33:17,629 | INFO | models | ==================================================
+2026-04-22 19:33:17,630 | INFO | models | Training Per-Disease LightGBM (one model per disease + Optuna) ...
+2026-04-22 19:33:17,652 | INFO | models |   [PerDisease] Acute Diarrheal Disease    train=758  val=52  test=52
+2026-04-22 19:33:18,184 | INFO | models |     -> R²=-0.0062  MAE=0.2920
+2026-04-22 19:33:18,211 | INFO | models |   [PerDisease] Acute Flaccid Paralysis    train=758  val=52  test=52
+2026-04-22 19:33:18,829 | INFO | models |     -> R²=nan  MAE=0.0058
+2026-04-22 19:33:18,857 | INFO | models |   [PerDisease] Acute Respiratory Infection  train=758  val=52  test=52
+2026-04-22 19:33:19,215 | INFO | models |     -> R²=nan  MAE=0.0022
+2026-04-22 19:33:19,242 | INFO | models |   [PerDisease] COVID-19                   train=758  val=52  test=52
+2026-04-22 19:33:19,699 | INFO | models |     -> R²=nan  MAE=0.0028
+2026-04-22 19:33:19,727 | INFO | models |   [PerDisease] Chickenpox                 train=758  val=52  test=52
+2026-04-22 19:33:22,250 | INFO | models |     -> R²=-0.0443  MAE=1.8822
+2026-04-22 19:33:22,274 | INFO | models |   [PerDisease] Chikungunya                train=758  val=52  test=52
+2026-04-22 19:33:23,120 | INFO | models |     -> R²=-0.0434  MAE=0.5730
+2026-04-22 19:33:23,144 | INFO | models |   [PerDisease] Cholera                    train=758  val=52  test=52
+2026-04-22 19:33:24,144 | INFO | models |     -> R²=-0.2201  MAE=0.8782
+2026-04-22 19:33:24,168 | INFO | models |   [PerDisease] Dengue                     train=758  val=52  test=52
+2026-04-22 19:33:24,824 | INFO | models |     -> R²=-0.0179  MAE=1.8922
+2026-04-22 19:33:24,848 | INFO | models |   [PerDisease] Diphtheria                 train=758  val=52  test=52
+2026-04-22 19:33:25,724 | INFO | models |     -> R²=-0.0008  MAE=0.1358
+2026-04-22 19:33:25,748 | INFO | models |   [PerDisease] Encephalitis               train=758  val=52  test=52
+2026-04-22 19:33:26,398 | INFO | models |     -> R²=0.2001  MAE=0.2920
+2026-04-22 19:33:26,422 | INFO | models |   [PerDisease] Fever of Unknown Origin    train=758  val=52  test=52
+2026-04-22 19:33:26,723 | INFO | models |     -> R²=-0.1391  MAE=0.2721
+2026-04-22 19:33:26,747 | INFO | models |   [PerDisease] Food Poisoning             train=758  val=52  test=52
+2026-04-22 19:33:27,641 | INFO | models |     -> R²=-0.3440  MAE=2.3046
+2026-04-22 19:33:27,665 | INFO | models |   [PerDisease] Hepatitis                  train=758  val=52  test=52
+2026-04-22 19:33:28,861 | INFO | models |     -> R²=-1.8865  MAE=2.6668
+2026-04-22 19:33:28,884 | INFO | models |   [PerDisease] Influenza                  train=758  val=52  test=52
+2026-04-22 19:33:29,419 | INFO | models |     -> R²=nan  MAE=0.0238
+2026-04-22 19:33:29,443 | INFO | models |   [PerDisease] Leptospirosis              train=758  val=52  test=52
+2026-04-22 19:33:30,684 | INFO | models |     -> R²=-0.0000  MAE=0.1881
+2026-04-22 19:33:30,707 | INFO | models |   [PerDisease] Malaria                    train=758  val=52  test=52
+2026-04-22 19:33:31,651 | INFO | models |     -> R²=-0.1002  MAE=0.7751
+2026-04-22 19:33:31,674 | INFO | models |   [PerDisease] Measles                    train=758  val=52  test=52
+2026-04-22 19:33:32,861 | INFO | models |     -> R²=-0.1347  MAE=1.0602
+2026-04-22 19:33:32,885 | INFO | models |   [PerDisease] Meningitis                 train=758  val=52  test=52
+2026-04-22 19:33:33,136 | INFO | models |     -> R²=-0.0159  MAE=0.0211
+2026-04-22 19:33:33,161 | INFO | models |   [PerDisease] Other                      train=758  val=52  test=52
+2026-04-22 19:33:34,751 | INFO | models |     -> R²=-0.4746  MAE=3.5105
+2026-04-22 19:33:34,775 | INFO | models |   [PerDisease] Pertussis                  train=758  val=52  test=52
+2026-04-22 19:33:35,075 | INFO | models |     -> R²=-0.0070  MAE=0.0267
+2026-04-22 19:33:35,099 | INFO | models |   [PerDisease] Scrub Typhus               train=758  val=52  test=52
+2026-04-22 19:33:35,994 | INFO | models |     -> R²=-0.0724  MAE=0.3386
+2026-04-22 19:33:36,018 | INFO | models |   [PerDisease] Typhoid                    train=758  val=52  test=52
+2026-04-22 19:33:36,735 | INFO | models |     -> R²=-0.6437  MAE=0.8161
+2026-04-22 19:33:36,996 | INFO | models | Per-Disease LGBM saved -> D:\Disease_Outbreak\idsp_surveillance\models\per_disease_lgbm.pkl  (R2=0.6183  MAE=0.8164)
+2026-04-22 19:33:36,999 | INFO | models | Report saved → reports\per_disease_report.txt
+2026-04-22 19:33:36,999 | INFO | models | ==================================================
+2026-04-22 19:33:36,999 | INFO | models | Training Ridge Stacking meta-learner ...
+2026-04-22 19:34:21,206 | INFO | models | Ridge Stacking coefficients: ['XGBoost: 0.311', 'LightGBM: 0.058', 'TwoStage: 0.017', 'PerDisease: 0.114']
+2026-04-22 19:34:21,211 | INFO | models | Stacking meta-learner saved -> D:\Disease_Outbreak\idsp_surveillance\models\stacking_bundle.pkl  (R2=0.6779  MAE=0.7585)
+2026-04-22 19:34:21,214 | INFO | models | Report saved → reports\stacking_report.txt
+2026-04-22 19:34:21,418 | INFO | models | Plot saved → plots\stacking\Acute_Diarrheal_Disease_prediction_vs_actual.png
+2026-04-22 19:34:21,608 | INFO | models | Plot saved → plots\stacking\Acute_Flaccid_Paralysis_prediction_vs_actual.png
+2026-04-22 19:34:21,792 | INFO | models | Plot saved → plots\stacking\Acute_Respiratory_Infection_prediction_vs_actual.png
+2026-04-22 19:34:21,974 | INFO | models | Plot saved → plots\stacking\COVID-19_prediction_vs_actual.png
+2026-04-22 19:34:22,159 | INFO | models | Plot saved → plots\stacking\Chickenpox_prediction_vs_actual.png
+2026-04-22 19:34:22,351 | INFO | models | Plot saved → plots\stacking\Chikungunya_prediction_vs_actual.png
+2026-04-22 19:34:22,549 | INFO | models | Plot saved → plots\stacking\Cholera_prediction_vs_actual.png
+2026-04-22 19:34:22,733 | INFO | models | Plot saved → plots\stacking\Dengue_prediction_vs_actual.png
+2026-04-22 19:34:22,935 | INFO | models | Plot saved → plots\stacking\Diphtheria_prediction_vs_actual.png
+2026-04-22 19:34:23,115 | INFO | models | Plot saved → plots\stacking\Encephalitis_prediction_vs_actual.png
+2026-04-22 19:34:23,291 | INFO | models | Plot saved → plots\stacking\Fever_of_Unknown_Origin_prediction_vs_actual.png
+2026-04-22 19:34:23,486 | INFO | models | Plot saved → plots\stacking\Food_Poisoning_prediction_vs_actual.png
+2026-04-22 19:34:23,687 | INFO | models | Plot saved → plots\stacking\Hepatitis_prediction_vs_actual.png
+2026-04-22 19:34:23,888 | INFO | models | Plot saved → plots\stacking\Influenza_prediction_vs_actual.png
+2026-04-22 19:34:24,086 | INFO | models | Plot saved → plots\stacking\Leptospirosis_prediction_vs_actual.png
+2026-04-22 19:34:24,275 | INFO | models | Plot saved → plots\stacking\Malaria_prediction_vs_actual.png
+2026-04-22 19:34:24,466 | INFO | models | Plot saved → plots\stacking\Measles_prediction_vs_actual.png
+2026-04-22 19:34:24,648 | INFO | models | Plot saved → plots\stacking\Meningitis_prediction_vs_actual.png
+2026-04-22 19:34:24,830 | INFO | models | Plot saved → plots\stacking\Other_prediction_vs_actual.png
+2026-04-22 19:34:25,011 | INFO | models | Plot saved → plots\stacking\Pertussis_prediction_vs_actual.png
+2026-04-22 19:34:25,196 | INFO | models | Plot saved → plots\stacking\Scrub_Typhus_prediction_vs_actual.png
+2026-04-22 19:34:25,437 | INFO | models | Plot saved → plots\stacking\Typhoid_prediction_vs_actual.png
+2026-04-22 19:34:25,438 | INFO | models | ==================================================
+2026-04-22 19:34:25,438 | INFO | models | Training LSTM ...
+2026-04-22 19:34:54,438 | INFO | models |   [LSTM] Epoch 020  train=1.0914  val=2.9254
+2026-04-22 19:34:58,404 | INFO | models |   [LSTM] Early stop at epoch 23
+2026-04-22 19:35:14,615 | INFO | models |   [LSTM-cv] Epoch 020  train=1.5480  val=3.1147
+2026-04-22 19:35:16,878 | INFO | models |   [LSTM-cv] Early stop at epoch 23
+2026-04-22 19:35:34,598 | INFO | models |   [LSTM-cv] Epoch 020  train=1.3397  val=2.6387
+2026-04-22 19:35:37,989 | INFO | models |   [LSTM-cv] Early stop at epoch 24
+2026-04-22 19:35:57,765 | INFO | models |   [LSTM-cv] Epoch 020  train=1.3330  val=1.0633
+2026-04-22 19:36:06,212 | INFO | models |   [LSTM-cv] Early stop at epoch 29
+2026-04-22 19:36:26,936 | INFO | models |   [LSTM-cv] Epoch 020  train=1.2738  val=0.7939
+2026-04-22 19:36:29,000 | INFO | models |   [LSTM-cv] Early stop at epoch 22
+2026-04-22 19:36:51,591 | INFO | models |   [LSTM-cv] Epoch 020  train=1.1404  val=0.9984
+2026-04-22 19:36:52,729 | INFO | models |   [LSTM-cv] Early stop at epoch 21
+2026-04-22 19:36:52,780 | INFO | models | LSTM saved → D:\Disease_Outbreak\idsp_surveillance\models\lstm_bundle.pth  (MAE=0.801)
+2026-04-22 19:36:52,780 | INFO | models | Report saved → reports\lstm_report.txt
+2026-04-22 19:36:53,107 | INFO | models | Plot saved → plots\lstm\Acute_Diarrheal_Disease_prediction_vs_actual.png
+2026-04-22 19:36:53,287 | INFO | models | Plot saved → plots\lstm\Acute_Flaccid_Paralysis_prediction_vs_actual.png
+2026-04-22 19:36:53,469 | INFO | models | Plot saved → plots\lstm\Acute_Respiratory_Infection_prediction_vs_actual.png
+2026-04-22 19:36:53,712 | INFO | models | Plot saved → plots\lstm\COVID-19_prediction_vs_actual.png
+2026-04-22 19:36:53,892 | INFO | models | Plot saved → plots\lstm\Chickenpox_prediction_vs_actual.png
+2026-04-22 19:36:54,071 | INFO | models | Plot saved → plots\lstm\Chikungunya_prediction_vs_actual.png
+2026-04-22 19:36:54,260 | INFO | models | Plot saved → plots\lstm\Cholera_prediction_vs_actual.png
+2026-04-22 19:36:54,438 | INFO | models | Plot saved → plots\lstm\Dengue_prediction_vs_actual.png
+2026-04-22 19:36:54,612 | INFO | models | Plot saved → plots\lstm\Diphtheria_prediction_vs_actual.png
+2026-04-22 19:36:54,788 | INFO | models | Plot saved → plots\lstm\Encephalitis_prediction_vs_actual.png
+2026-04-22 19:36:54,970 | INFO | models | Plot saved → plots\lstm\Fever_of_Unknown_Origin_prediction_vs_actual.png
+2026-04-22 19:36:55,152 | INFO | models | Plot saved → plots\lstm\Food_Poisoning_prediction_vs_actual.png
+2026-04-22 19:36:55,326 | INFO | models | Plot saved → plots\lstm\Hepatitis_prediction_vs_actual.png
+2026-04-22 19:36:55,504 | INFO | models | Plot saved → plots\lstm\Influenza_prediction_vs_actual.png
+2026-04-22 19:36:55,682 | INFO | models | Plot saved → plots\lstm\Leptospirosis_prediction_vs_actual.png
+2026-04-22 19:36:55,862 | INFO | models | Plot saved → plots\lstm\Malaria_prediction_vs_actual.png
+2026-04-22 19:36:56,043 | INFO | models | Plot saved → plots\lstm\Measles_prediction_vs_actual.png
+2026-04-22 19:36:56,221 | INFO | models | Plot saved → plots\lstm\Meningitis_prediction_vs_actual.png
+2026-04-22 19:36:56,414 | INFO | models | Plot saved → plots\lstm\Other_prediction_vs_actual.png
+2026-04-22 19:36:56,592 | INFO | models | Plot saved → plots\lstm\Pertussis_prediction_vs_actual.png
+2026-04-22 19:36:56,769 | INFO | models | Plot saved → plots\lstm\Scrub_Typhus_prediction_vs_actual.png
+2026-04-22 19:36:56,961 | INFO | models | Plot saved → plots\lstm\Typhoid_prediction_vs_actual.png
+2026-04-22 19:36:56,962 | INFO | models | ==================================================
+2026-04-22 19:36:56,962 | INFO | models | Training GRU ...
+2026-04-22 19:37:38,835 | INFO | models |   [GRU] Epoch 020  train=1.2100  val=3.4083
+2026-04-22 19:38:01,578 | INFO | models |   [GRU] Early stop at epoch 31
+2026-04-22 19:38:29,291 | INFO | models |   [GRU-cv] Epoch 020  train=1.6155  val=2.6675
+2026-04-22 19:38:41,215 | INFO | models |   [GRU-cv] Early stop at epoch 29
+2026-04-22 19:39:13,407 | INFO | models |   [GRU-cv] Epoch 020  train=1.4659  val=2.4303
+2026-04-22 19:39:20,213 | INFO | models |   [GRU-cv] Early stop at epoch 25
+2026-04-22 19:39:50,826 | INFO | models |   [GRU-cv] Epoch 020  train=1.4618  val=0.9145
+2026-04-22 19:39:56,810 | INFO | models |   [GRU-cv] Early stop at epoch 24
+2026-04-22 19:40:30,343 | INFO | models |   [GRU-cv] Epoch 020  train=1.3392  val=0.8053
+2026-04-22 19:40:36,960 | INFO | models |   [GRU-cv] Early stop at epoch 24
+2026-04-22 19:41:13,123 | INFO | models |   [GRU-cv] Epoch 020  train=1.2132  val=1.0144
+2026-04-22 19:41:25,742 | INFO | models |   [GRU-cv] Early stop at epoch 27
+2026-04-22 19:41:25,785 | INFO | models | GRU saved → D:\Disease_Outbreak\idsp_surveillance\models\gru_bundle.pth  (MAE=0.784)
+2026-04-22 19:41:25,790 | INFO | models | Report saved → reports\gru_report.txt
+2026-04-22 19:41:26,132 | INFO | models | Plot saved → plots\gru\Acute_Diarrheal_Disease_prediction_vs_actual.png
+2026-04-22 19:41:26,320 | INFO | models | Plot saved → plots\gru\Acute_Flaccid_Paralysis_prediction_vs_actual.png
+2026-04-22 19:41:26,503 | INFO | models | Plot saved → plots\gru\Acute_Respiratory_Infection_prediction_vs_actual.png
+2026-04-22 19:41:26,689 | INFO | models | Plot saved → plots\gru\COVID-19_prediction_vs_actual.png
+2026-04-22 19:41:26,928 | INFO | models | Plot saved → plots\gru\Chickenpox_prediction_vs_actual.png
+2026-04-22 19:41:27,112 | INFO | models | Plot saved → plots\gru\Chikungunya_prediction_vs_actual.png
+2026-04-22 19:41:27,301 | INFO | models | Plot saved → plots\gru\Cholera_prediction_vs_actual.png
+2026-04-22 19:41:27,480 | INFO | models | Plot saved → plots\gru\Dengue_prediction_vs_actual.png
+2026-04-22 19:41:27,655 | INFO | models | Plot saved → plots\gru\Diphtheria_prediction_vs_actual.png
+2026-04-22 19:41:27,834 | INFO | models | Plot saved → plots\gru\Encephalitis_prediction_vs_actual.png
+2026-04-22 19:41:28,004 | INFO | models | Plot saved → plots\gru\Fever_of_Unknown_Origin_prediction_vs_actual.png
+2026-04-22 19:41:28,187 | INFO | models | Plot saved → plots\gru\Food_Poisoning_prediction_vs_actual.png
+2026-04-22 19:41:28,359 | INFO | models | Plot saved → plots\gru\Hepatitis_prediction_vs_actual.png
+2026-04-22 19:41:28,547 | INFO | models | Plot saved → plots\gru\Influenza_prediction_vs_actual.png
+2026-04-22 19:41:28,725 | INFO | models | Plot saved → plots\gru\Leptospirosis_prediction_vs_actual.png
+2026-04-22 19:41:28,899 | INFO | models | Plot saved → plots\gru\Malaria_prediction_vs_actual.png
+2026-04-22 19:41:29,080 | INFO | models | Plot saved → plots\gru\Measles_prediction_vs_actual.png
+2026-04-22 19:41:29,253 | INFO | models | Plot saved → plots\gru\Meningitis_prediction_vs_actual.png
+2026-04-22 19:41:29,440 | INFO | models | Plot saved → plots\gru\Other_prediction_vs_actual.png
+2026-04-22 19:41:29,612 | INFO | models | Plot saved → plots\gru\Pertussis_prediction_vs_actual.png
+2026-04-22 19:41:29,789 | INFO | models | Plot saved → plots\gru\Scrub_Typhus_prediction_vs_actual.png
+2026-04-22 19:41:29,978 | INFO | models | Plot saved → plots\gru\Typhoid_prediction_vs_actual.png
+2026-04-22 19:41:29,981 | INFO | models | ==================================================
+2026-04-22 19:41:29,981 | INFO | models | Training pipeline complete.
+2026-04-22 19:41:29,981 | INFO | models | Model comparison:
+2026-04-22 19:41:29,981 | INFO | models |   XGBOOST               MAE=0.7681  R2=0.7209  R2_log=0.7131
+2026-04-22 19:41:29,981 | INFO | models |   LIGHTGBM              MAE=0.7758  R2=0.7163  R2_log=0.7138
+2026-04-22 19:41:29,981 | INFO | models |   TWO_STAGE             MAE=0.7849  R2=0.6944  R2_log=0.7181
+2026-04-22 19:41:29,981 | INFO | models |   PER_DISEASE_LGBM      MAE=0.8164  R2=0.6183  R2_log=0.6862
+2026-04-22 19:41:29,981 | INFO | models |   STACKING              MAE=0.7585  R2=0.6779  R2_log=0.7361
+2026-04-22 19:41:29,981 | INFO | models |   LSTM                  MAE=0.8011  R2=0.6249  R2_log=0.7083
+2026-04-22 19:41:29,982 | INFO | models |   GRU                   MAE=0.7844  R2=0.6364  R2_log=0.7107
+2026-04-22 20:09:27,507 | INFO | models | Loaded features: 18964 rows, 22 diseases
+2026-04-22 20:09:27,508 | INFO | models | ==================================================
+2026-04-22 20:09:27,508 | INFO | models | Training XGBoost (count:poisson) ...
+2026-04-22 20:09:27,680 | INFO | models | Optimizing XGBoost with Optuna (100 trials, log1p target)...
+2026-04-22 20:12:18,142 | INFO | models | Best XGB Params: {'n_estimators': 2078, 'max_depth': 6, 'learning_rate': 0.0237510365708185, 'subsample': 0.6799574415062208, 'colsample_bytree': 0.44653357242258596, 'min_child_weight': 15, 'gamma': 0.5154830312068166, 'reg_alpha': 4.612730438974645, 'reg_lambda': 31.069940786303242, 'objective': 'reg:squarederror', 'random_state': 42, 'tree_method': 'hist', 'early_stopping_rounds': 100, 'eval_metric': 'mae'}
+2026-04-22 20:12:24,553 | INFO | models | XGBoost saved → D:\Disease_Outbreak\idsp_surveillance\models\xgb_bundle.pkl  (MAE=0.770)
+2026-04-22 20:12:24,583 | INFO | models | Report saved → reports\xgb_report.txt
+2026-04-22 20:12:24,862 | INFO | models | Plot saved → plots\xgboost\Acute_Diarrheal_Disease_prediction_vs_actual.png
+2026-04-22 20:12:25,070 | INFO | models | Plot saved → plots\xgboost\Acute_Flaccid_Paralysis_prediction_vs_actual.png
+2026-04-22 20:12:25,259 | INFO | models | Plot saved → plots\xgboost\Acute_Respiratory_Infection_prediction_vs_actual.png
+2026-04-22 20:12:25,440 | INFO | models | Plot saved → plots\xgboost\COVID-19_prediction_vs_actual.png
+2026-04-22 20:12:25,630 | INFO | models | Plot saved → plots\xgboost\Chickenpox_prediction_vs_actual.png
+2026-04-22 20:12:25,829 | INFO | models | Plot saved → plots\xgboost\Chikungunya_prediction_vs_actual.png
+2026-04-22 20:12:26,042 | INFO | models | Plot saved → plots\xgboost\Cholera_prediction_vs_actual.png
+2026-04-22 20:12:26,240 | INFO | models | Plot saved → plots\xgboost\Dengue_prediction_vs_actual.png
+2026-04-22 20:12:26,423 | INFO | models | Plot saved → plots\xgboost\Diphtheria_prediction_vs_actual.png
+2026-04-22 20:12:26,611 | INFO | models | Plot saved → plots\xgboost\Encephalitis_prediction_vs_actual.png
+2026-04-22 20:12:26,793 | INFO | models | Plot saved → plots\xgboost\Fever_of_Unknown_Origin_prediction_vs_actual.png
+2026-04-22 20:12:26,984 | INFO | models | Plot saved → plots\xgboost\Food_Poisoning_prediction_vs_actual.png
+2026-04-22 20:12:27,170 | INFO | models | Plot saved → plots\xgboost\Hepatitis_prediction_vs_actual.png
+2026-04-22 20:12:27,362 | INFO | models | Plot saved → plots\xgboost\Influenza_prediction_vs_actual.png
+2026-04-22 20:12:27,546 | INFO | models | Plot saved → plots\xgboost\Leptospirosis_prediction_vs_actual.png
+2026-04-22 20:12:27,803 | INFO | models | Plot saved → plots\xgboost\Malaria_prediction_vs_actual.png
+2026-04-22 20:12:27,994 | INFO | models | Plot saved → plots\xgboost\Measles_prediction_vs_actual.png
+2026-04-22 20:12:28,176 | INFO | models | Plot saved → plots\xgboost\Meningitis_prediction_vs_actual.png
+2026-04-22 20:12:28,378 | INFO | models | Plot saved → plots\xgboost\Other_prediction_vs_actual.png
+2026-04-22 20:12:28,567 | INFO | models | Plot saved → plots\xgboost\Pertussis_prediction_vs_actual.png
+2026-04-22 20:12:28,749 | INFO | models | Plot saved → plots\xgboost\Scrub_Typhus_prediction_vs_actual.png
+2026-04-22 20:12:28,944 | INFO | models | Plot saved → plots\xgboost\Typhoid_prediction_vs_actual.png
+2026-04-22 20:12:28,944 | INFO | models | ==================================================
+2026-04-22 20:12:28,944 | INFO | models | Training LSTM ...
+2026-04-22 20:12:57,832 | INFO | models |   [LSTM] Epoch 020  train=1.0914  val=2.9254
+2026-04-22 20:13:01,900 | INFO | models |   [LSTM] Early stop at epoch 23
+2026-04-22 20:13:18,368 | INFO | models |   [LSTM-cv] Epoch 020  train=1.5480  val=3.1147
+2026-04-22 20:13:20,699 | INFO | models |   [LSTM-cv] Early stop at epoch 23
+2026-04-22 20:13:39,176 | INFO | models |   [LSTM-cv] Epoch 020  train=1.3397  val=2.6387
+2026-04-22 20:13:42,628 | INFO | models |   [LSTM-cv] Early stop at epoch 24
+2026-04-22 20:14:01,792 | INFO | models |   [LSTM-cv] Epoch 020  train=1.3330  val=1.0633
+2026-04-22 20:14:10,092 | INFO | models |   [LSTM-cv] Early stop at epoch 29
+2026-04-22 20:14:31,090 | INFO | models |   [LSTM-cv] Epoch 020  train=1.2738  val=0.7939
+2026-04-22 20:14:33,100 | INFO | models |   [LSTM-cv] Early stop at epoch 22
+2026-04-22 20:15:02,363 | INFO | models | Loaded features: 18964 rows, 22 diseases
+2026-04-22 20:15:02,363 | INFO | models | ==================================================
+2026-04-22 20:15:02,363 | INFO | models | Training XGBoost (count:poisson) ...
+2026-04-22 20:15:02,526 | INFO | models | Optimizing XGBoost with Optuna (100 trials, log1p target)...
+2026-04-22 20:15:06,998 | INFO | models |   [LSTM-cv] Epoch 020  train=1.1404  val=0.9984
+2026-04-22 20:15:09,584 | INFO | models |   [LSTM-cv] Early stop at epoch 21
+2026-04-22 20:15:09,663 | INFO | models | LSTM saved → D:\Disease_Outbreak\idsp_surveillance\models\lstm_bundle.pth  (MAE=0.801)
+2026-04-22 20:15:09,664 | INFO | models | Report saved → reports\lstm_report.txt
+2026-04-22 20:15:10,235 | INFO | models | Plot saved → plots\lstm\Acute_Diarrheal_Disease_prediction_vs_actual.png
+2026-04-22 20:15:10,545 | INFO | models | Plot saved → plots\lstm\Acute_Flaccid_Paralysis_prediction_vs_actual.png
+2026-04-22 20:15:10,857 | INFO | models | Plot saved → plots\lstm\Acute_Respiratory_Infection_prediction_vs_actual.png
+2026-04-22 20:15:11,178 | INFO | models | Plot saved → plots\lstm\COVID-19_prediction_vs_actual.png
+2026-04-22 20:15:11,501 | INFO | models | Plot saved → plots\lstm\Chickenpox_prediction_vs_actual.png
+2026-04-22 20:15:11,810 | INFO | models | Plot saved → plots\lstm\Chikungunya_prediction_vs_actual.png
+2026-04-22 20:15:12,140 | INFO | models | Plot saved → plots\lstm\Cholera_prediction_vs_actual.png
+2026-04-22 20:15:12,453 | INFO | models | Plot saved → plots\lstm\Dengue_prediction_vs_actual.png
+2026-04-22 20:15:12,767 | INFO | models | Plot saved → plots\lstm\Diphtheria_prediction_vs_actual.png
+2026-04-22 20:15:13,089 | INFO | models | Plot saved → plots\lstm\Encephalitis_prediction_vs_actual.png
+2026-04-22 20:15:13,389 | INFO | models | Plot saved → plots\lstm\Fever_of_Unknown_Origin_prediction_vs_actual.png
+2026-04-22 20:15:13,700 | INFO | models | Plot saved → plots\lstm\Food_Poisoning_prediction_vs_actual.png
+2026-04-22 20:15:13,986 | INFO | models | Plot saved → plots\lstm\Hepatitis_prediction_vs_actual.png
+2026-04-22 20:15:14,406 | INFO | models | Plot saved → plots\lstm\Influenza_prediction_vs_actual.png
+2026-04-22 20:15:14,715 | INFO | models | Plot saved → plots\lstm\Leptospirosis_prediction_vs_actual.png
+2026-04-22 20:15:15,012 | INFO | models | Plot saved → plots\lstm\Malaria_prediction_vs_actual.png
+2026-04-22 20:15:15,320 | INFO | models | Plot saved → plots\lstm\Measles_prediction_vs_actual.png
+2026-04-22 20:15:15,611 | INFO | models | Plot saved → plots\lstm\Meningitis_prediction_vs_actual.png
+2026-04-22 20:15:15,944 | INFO | models | Plot saved → plots\lstm\Other_prediction_vs_actual.png
+2026-04-22 20:15:16,294 | INFO | models | Plot saved → plots\lstm\Pertussis_prediction_vs_actual.png
+2026-04-22 20:15:16,599 | INFO | models | Plot saved → plots\lstm\Scrub_Typhus_prediction_vs_actual.png
+2026-04-22 20:15:16,924 | INFO | models | Plot saved → plots\lstm\Typhoid_prediction_vs_actual.png
+2026-04-22 20:15:16,925 | INFO | models | ==================================================
+2026-04-22 20:15:16,925 | INFO | models | Training GRU ...
+2026-04-22 20:16:47,585 | INFO | models |   [GRU] Epoch 020  train=1.2100  val=3.4083
+2026-04-22 20:17:21,604 | INFO | models | Loaded features: 18964 rows, 22 diseases
+2026-04-22 20:17:21,606 | INFO | models | ==================================================
+2026-04-22 20:17:21,607 | INFO | models | Training XGBoost (count:poisson) ...
+2026-04-22 20:17:21,861 | INFO | models | Optimizing XGBoost with Optuna (100 trials, log1p target)...
+2026-04-22 20:17:50,404 | INFO | models |   [GRU] Early stop at epoch 31
+2026-04-22 20:19:03,653 | INFO | models |   [GRU-cv] Epoch 020  train=1.6155  val=2.6675
+2026-04-22 20:19:17,464 | INFO | models | Best XGB Params: {'n_estimators': 1810, 'max_depth': 4, 'learning_rate': 0.03738745952216575, 'subsample': 0.5336349725495227, 'colsample_bytree': 0.8283000709667065, 'min_child_weight': 22, 'gamma': 0.02909382917758465, 'reg_alpha': 11.581786301580472, 'reg_lambda': 3.186648309252178, 'objective': 'reg:squarederror', 'random_state': 42, 'tree_method': 'hist', 'early_stopping_rounds': 100, 'eval_metric': 'mae'}
+2026-04-22 20:19:30,652 | INFO | models | XGBoost saved → D:\Disease_Outbreak\idsp_surveillance\models\xgb_bundle.pkl  (MAE=0.760)
+2026-04-22 20:19:30,683 | INFO | models | Report saved → reports\xgb_report.txt
+2026-04-22 20:19:30,683 | INFO | models | ==================================================
+2026-04-22 20:19:30,683 | INFO | models | Training LSTM ...
+2026-04-22 20:19:34,339 | INFO | models |   [GRU-cv] Early stop at epoch 29
+2026-04-22 20:20:39,372 | INFO | models |   [LSTM] Epoch 020  train=1.0914  val=2.9254
+2026-04-22 20:20:41,324 | INFO | models | Best XGB Params: {'n_estimators': 1570, 'max_depth': 5, 'learning_rate': 0.037465322460538554, 'subsample': 0.6897916983365774, 'colsample_bytree': 0.4290057287724803, 'min_child_weight': 11, 'gamma': 0.31980911549708607, 'reg_alpha': 11.912856587306967, 'reg_lambda': 4.228432709200924, 'objective': 'reg:squarederror', 'random_state': 42, 'tree_method': 'hist', 'early_stopping_rounds': 100, 'eval_metric': 'mae'}
+2026-04-22 20:20:42,207 | INFO | models |   [GRU-cv] Epoch 020  train=1.4659  val=2.4303
+2026-04-22 20:20:48,843 | INFO | models |   [LSTM] Early stop at epoch 23
+2026-04-22 20:20:51,522 | INFO | models | XGBoost saved → D:\Disease_Outbreak\idsp_surveillance\models\xgb_bundle.pkl  (MAE=0.777)
+2026-04-22 20:20:51,552 | INFO | models | Report saved → reports\xgb_report.txt
+2026-04-22 20:20:51,553 | INFO | models | ==================================================
+2026-04-22 20:20:51,553 | INFO | models | Training LSTM ...
+2026-04-22 20:20:57,525 | INFO | models |   [GRU-cv] Early stop at epoch 25
+2026-04-22 20:21:20,330 | INFO | models |   [LSTM-cv] Epoch 020  train=1.5480  val=3.1147
+2026-04-22 20:21:24,770 | INFO | models |   [LSTM-cv] Early stop at epoch 23
+2026-04-22 20:21:45,938 | INFO | models |   [LSTM] Epoch 020  train=1.0914  val=2.9254
+2026-04-22 20:21:53,641 | INFO | models |   [LSTM] Early stop at epoch 23
+2026-04-22 20:21:58,568 | INFO | models |   [GRU-cv] Epoch 020  train=1.4618  val=0.9145
+2026-04-22 20:21:58,794 | INFO | models |   [LSTM-cv] Epoch 020  train=1.3397  val=2.6387
+2026-04-22 20:22:05,804 | INFO | models |   [LSTM-cv] Early stop at epoch 24
+2026-04-22 20:22:11,077 | INFO | models |   [GRU-cv] Early stop at epoch 24
+2026-04-22 20:22:25,309 | INFO | models |   [LSTM-cv] Epoch 020  train=1.5480  val=3.1147
+2026-04-22 20:22:29,778 | INFO | models |   [LSTM-cv] Early stop at epoch 23
+2026-04-22 20:22:43,953 | INFO | models |   [LSTM-cv] Epoch 020  train=1.3330  val=1.0633
+2026-04-22 20:23:00,920 | INFO | models |   [LSTM-cv] Early stop at epoch 29
+2026-04-22 20:23:04,021 | INFO | models |   [LSTM-cv] Epoch 020  train=1.3397  val=2.6387
+2026-04-22 20:23:10,913 | INFO | models |   [LSTM-cv] Early stop at epoch 24
+2026-04-22 20:23:18,998 | INFO | models |   [GRU-cv] Epoch 020  train=1.3392  val=0.8053
+2026-04-22 20:23:32,456 | INFO | models |   [GRU-cv] Early stop at epoch 24
+2026-04-22 20:23:42,772 | INFO | models |   [LSTM-cv] Epoch 020  train=1.2738  val=0.7939
+2026-04-22 20:23:46,874 | INFO | models |   [LSTM-cv] Early stop at epoch 22
+2026-04-22 20:23:49,054 | INFO | models |   [LSTM-cv] Epoch 020  train=1.3330  val=1.0633
+2026-04-22 20:24:07,078 | INFO | models |   [LSTM-cv] Early stop at epoch 29
+2026-04-22 20:24:33,617 | INFO | models |   [LSTM-cv] Epoch 020  train=1.1404  val=0.9984
+2026-04-22 20:24:35,771 | INFO | models |   [LSTM-cv] Early stop at epoch 21
+2026-04-22 20:24:35,837 | INFO | models | LSTM saved → D:\Disease_Outbreak\idsp_surveillance\models\lstm_bundle.pth  (MAE=0.801)
+2026-04-22 20:24:35,848 | INFO | models | Report saved → reports\lstm_report.txt
+2026-04-22 20:24:35,848 | INFO | models | ==================================================
+2026-04-22 20:24:35,848 | INFO | models | Training GRU ...
+2026-04-22 20:24:46,433 | INFO | models |   [GRU-cv] Epoch 020  train=1.2132  val=1.0144
+2026-04-22 20:24:48,728 | INFO | models |   [LSTM-cv] Epoch 020  train=1.2738  val=0.7939
+2026-04-22 20:24:52,647 | INFO | models |   [LSTM-cv] Early stop at epoch 22
+2026-04-22 20:25:11,414 | INFO | models |   [GRU-cv] Early stop at epoch 27
+2026-04-22 20:25:11,507 | INFO | models | GRU saved → D:\Disease_Outbreak\idsp_surveillance\models\gru_bundle.pth  (MAE=0.784)
+2026-04-22 20:25:11,517 | INFO | models | Report saved → reports\gru_report.txt
+2026-04-22 20:25:12,211 | INFO | models | Plot saved → plots\gru\Acute_Diarrheal_Disease_prediction_vs_actual.png
+2026-04-22 20:25:12,564 | INFO | models | Plot saved → plots\gru\Acute_Flaccid_Paralysis_prediction_vs_actual.png
+2026-04-22 20:25:12,884 | INFO | models | Plot saved → plots\gru\Acute_Respiratory_Infection_prediction_vs_actual.png
+2026-04-22 20:25:13,249 | INFO | models | Plot saved → plots\gru\COVID-19_prediction_vs_actual.png
+2026-04-22 20:25:13,603 | INFO | models | Plot saved → plots\gru\Chickenpox_prediction_vs_actual.png
+2026-04-22 20:25:13,959 | INFO | models | Plot saved → plots\gru\Chikungunya_prediction_vs_actual.png
+2026-04-22 20:25:14,318 | INFO | models | Plot saved → plots\gru\Cholera_prediction_vs_actual.png
+2026-04-22 20:25:14,645 | INFO | models | Plot saved → plots\gru\Dengue_prediction_vs_actual.png
+2026-04-22 20:25:15,004 | INFO | models | Plot saved → plots\gru\Diphtheria_prediction_vs_actual.png
+2026-04-22 20:25:15,333 | INFO | models | Plot saved → plots\gru\Encephalitis_prediction_vs_actual.png
+2026-04-22 20:25:15,747 | INFO | models | Plot saved → plots\gru\Fever_of_Unknown_Origin_prediction_vs_actual.png
+2026-04-22 20:25:16,100 | INFO | models | Plot saved → plots\gru\Food_Poisoning_prediction_vs_actual.png
+2026-04-22 20:25:16,429 | INFO | models | Plot saved → plots\gru\Hepatitis_prediction_vs_actual.png
+2026-04-22 20:25:16,818 | INFO | models | Plot saved → plots\gru\Influenza_prediction_vs_actual.png
+2026-04-22 20:25:17,169 | INFO | models | Plot saved → plots\gru\Leptospirosis_prediction_vs_actual.png
+2026-04-22 20:25:17,514 | INFO | models | Plot saved → plots\gru\Malaria_prediction_vs_actual.png
+2026-04-22 20:25:17,855 | INFO | models | Plot saved → plots\gru\Measles_prediction_vs_actual.png
+2026-04-22 20:25:18,188 | INFO | models | Plot saved → plots\gru\Meningitis_prediction_vs_actual.png
+2026-04-22 20:25:18,555 | INFO | models | Plot saved → plots\gru\Other_prediction_vs_actual.png
+2026-04-22 20:25:18,893 | INFO | models | Plot saved → plots\gru\Pertussis_prediction_vs_actual.png
+2026-04-22 20:25:19,250 | INFO | models | Plot saved → plots\gru\Scrub_Typhus_prediction_vs_actual.png
+2026-04-22 20:25:19,623 | INFO | models | Plot saved → plots\gru\Typhoid_prediction_vs_actual.png
+2026-04-22 20:25:19,624 | INFO | models | ==================================================
+2026-04-22 20:25:19,625 | INFO | models | Training pipeline complete.
+2026-04-22 20:25:19,625 | INFO | models | Model comparison:
+2026-04-22 20:25:19,625 | INFO | models |   XGBOOST               MAE=0.7703  R2=0.7148  R2_log=0.7143
+2026-04-22 20:25:19,625 | INFO | models |   LSTM                  MAE=0.8011  R2=0.6249  R2_log=0.7083
+2026-04-22 20:25:19,625 | INFO | models |   GRU                   MAE=0.7844  R2=0.6364  R2_log=0.7107
+2026-04-22 20:25:32,026 | INFO | models |   [LSTM-cv] Epoch 020  train=1.1404  val=0.9984
+2026-04-22 20:25:33,517 | INFO | models |   [LSTM-cv] Early stop at epoch 21
+2026-04-22 20:25:33,569 | INFO | models | LSTM saved → D:\Disease_Outbreak\idsp_surveillance\models\lstm_bundle.pth  (MAE=0.801)
+2026-04-22 20:25:33,575 | INFO | models | Report saved → reports\lstm_report.txt
+2026-04-22 20:25:33,576 | INFO | models | ==================================================
+2026-04-22 20:25:33,576 | INFO | models | Training GRU ...
+2026-04-22 20:25:48,300 | INFO | models |   [GRU] Epoch 020  train=1.2100  val=3.4083
+2026-04-22 20:26:19,815 | INFO | models |   [GRU] Early stop at epoch 31
+2026-04-22 20:26:31,773 | INFO | models |   [GRU] Epoch 020  train=1.2100  val=3.4083
+2026-04-22 20:26:54,424 | INFO | models |   [GRU-cv] Epoch 020  train=1.6155  val=2.6675
+2026-04-22 20:27:03,384 | INFO | models |   [GRU] Early stop at epoch 31
+2026-04-22 20:27:09,573 | INFO | models |   [GRU-cv] Early stop at epoch 29
+2026-04-22 20:27:38,199 | INFO | models |   [GRU-cv] Epoch 020  train=1.6155  val=2.6675
+2026-04-22 20:27:48,353 | INFO | models |   [GRU-cv] Epoch 020  train=1.4659  val=2.4303
+2026-04-22 20:27:53,709 | INFO | models |   [GRU-cv] Early stop at epoch 29
+2026-04-22 20:27:58,122 | INFO | models |   [GRU-cv] Early stop at epoch 25
+2026-04-22 20:28:36,292 | INFO | models |   [GRU-cv] Epoch 020  train=1.4659  val=2.4303
+2026-04-22 20:28:46,159 | INFO | models |   [GRU-cv] Epoch 020  train=1.4618  val=0.9145
+2026-04-22 20:28:47,624 | INFO | models |   [GRU-cv] Early stop at epoch 25
+2026-04-22 20:28:55,494 | INFO | models |   [GRU-cv] Early stop at epoch 24
+2026-04-22 20:29:34,801 | INFO | models |   [GRU-cv] Epoch 020  train=1.4618  val=0.9145
+2026-04-22 20:29:43,827 | INFO | models |   [GRU-cv] Early stop at epoch 24
+2026-04-22 20:29:47,089 | INFO | models |   [GRU-cv] Epoch 020  train=1.3392  val=0.8053
+2026-04-22 20:29:57,286 | INFO | models |   [GRU-cv] Early stop at epoch 24
+2026-04-22 20:30:35,597 | INFO | models |   [GRU-cv] Epoch 020  train=1.3392  val=0.8053
+2026-04-22 20:30:45,812 | INFO | models |   [GRU-cv] Early stop at epoch 24
+2026-04-22 20:30:53,334 | INFO | models |   [GRU-cv] Epoch 020  train=1.2132  val=1.0144
+2026-04-22 20:31:12,361 | INFO | models |   [GRU-cv] Early stop at epoch 27
+2026-04-22 20:31:12,426 | INFO | models | GRU saved → D:\Disease_Outbreak\idsp_surveillance\models\gru_bundle.pth  (MAE=0.784)
+2026-04-22 20:31:12,433 | INFO | models | Report saved → reports\gru_report.txt
+2026-04-22 20:31:12,434 | INFO | models | ==================================================
+2026-04-22 20:31:12,434 | INFO | models | Training pipeline complete.
+2026-04-22 20:31:12,434 | INFO | models | Model comparison:
+2026-04-22 20:31:12,434 | INFO | models |   XGBOOST               MAE=0.7601  R2=0.7143  R2_log=0.7189
+2026-04-22 20:31:12,434 | INFO | models |   LSTM                  MAE=0.8011  R2=0.6249  R2_log=0.7083
+2026-04-22 20:31:12,434 | INFO | models |   GRU                   MAE=0.7844  R2=0.6364  R2_log=0.7107
+2026-04-22 20:31:35,850 | INFO | models |   [GRU-cv] Epoch 020  train=1.2132  val=1.0144
+2026-04-22 20:31:51,094 | INFO | models |   [GRU-cv] Early stop at epoch 27
+2026-04-22 20:31:51,149 | INFO | models | GRU saved → D:\Disease_Outbreak\idsp_surveillance\models\gru_bundle.pth  (MAE=0.784)
+2026-04-22 20:31:51,153 | INFO | models | Report saved → reports\gru_report.txt
+2026-04-22 20:31:51,155 | INFO | models | ==================================================
+2026-04-22 20:31:51,155 | INFO | models | Training pipeline complete.
+2026-04-22 20:31:51,155 | INFO | models | Model comparison:
+2026-04-22 20:31:51,155 | INFO | models |   XGBOOST               MAE=0.7771  R2=0.7052  R2_log=0.7136
+2026-04-22 20:31:51,156 | INFO | models |   LSTM                  MAE=0.8011  R2=0.6249  R2_log=0.7083
+2026-04-22 20:31:51,156 | INFO | models |   GRU                   MAE=0.7844  R2=0.6364  R2_log=0.7107
+2026-04-22 20:41:54,495 | INFO | models | Loaded features: 18964 rows, 22 diseases
+2026-04-22 20:41:54,496 | INFO | models | ==================================================
+2026-04-22 20:41:54,496 | INFO | models | Training XGBoost (count:poisson) ...
+2026-04-22 20:41:54,623 | INFO | models | Optimizing XGBoost with Optuna (100 trials, log1p target)...
+2026-04-22 20:43:56,948 | INFO | models | Best XGB Params: {'n_estimators': 2563, 'max_depth': 3, 'learning_rate': 0.020374064080091965, 'subsample': 0.6599080900603874, 'colsample_bytree': 0.4248622830277285, 'min_child_weight': 16, 'gamma': 0.23518744357108032, 'reg_alpha': 11.347752446611603, 'reg_lambda': 5.118705163998282, 'objective': 'reg:squarederror', 'random_state': 42, 'tree_method': 'hist', 'early_stopping_rounds': 100, 'eval_metric': 'mae'}
+2026-04-22 20:44:03,582 | INFO | models | XGBoost saved → D:\Disease_Outbreak\idsp_surveillance\models\xgb_bundle.pkl  (MAE=0.776)
+2026-04-22 20:44:03,605 | INFO | models | Report saved → reports\xgb_report.txt
+2026-04-22 20:44:03,605 | INFO | models | ==================================================
+2026-04-22 20:44:03,605 | INFO | models | Training LSTM ...
+2026-04-22 20:44:30,347 | INFO | models |   [LSTM] Epoch 020  train=1.0914  val=2.9254
+2026-04-22 20:44:34,084 | INFO | models |   [LSTM] Early stop at epoch 23
+2026-04-22 20:44:48,808 | INFO | models |   [LSTM-cv] Epoch 020  train=1.5480  val=3.1147
+2026-04-22 20:44:50,983 | INFO | models |   [LSTM-cv] Early stop at epoch 23
+2026-04-22 20:45:08,020 | INFO | models |   [LSTM-cv] Epoch 020  train=1.3397  val=2.6387
+2026-04-22 20:45:11,561 | INFO | models |   [LSTM-cv] Early stop at epoch 24
+2026-04-22 20:45:30,394 | INFO | models |   [LSTM-cv] Epoch 020  train=1.3330  val=1.0633
+2026-04-22 20:45:38,478 | INFO | models |   [LSTM-cv] Early stop at epoch 29
+2026-04-22 20:45:58,691 | INFO | models |   [LSTM-cv] Epoch 020  train=1.2738  val=0.7939
+2026-04-22 20:46:00,625 | INFO | models |   [LSTM-cv] Early stop at epoch 22
+2026-04-22 20:46:22,120 | INFO | models |   [LSTM-cv] Epoch 020  train=1.1404  val=0.9984
+2026-04-22 20:46:23,215 | INFO | models |   [LSTM-cv] Early stop at epoch 21
+2026-04-22 20:46:23,267 | INFO | models | LSTM saved → D:\Disease_Outbreak\idsp_surveillance\models\lstm_bundle.pth  (MAE=0.801)
+2026-04-22 20:46:23,273 | INFO | models | Report saved → reports\lstm_report.txt
+2026-04-22 20:46:23,273 | INFO | models | ==================================================
+2026-04-22 20:46:23,273 | INFO | models | Training GRU ...
+2026-04-22 20:47:04,115 | INFO | models |   [GRU] Epoch 020  train=1.2100  val=3.4083
+2026-04-22 20:47:27,395 | INFO | models |   [GRU] Early stop at epoch 31
+2026-04-22 20:47:51,297 | INFO | models |   [GRU-cv] Epoch 020  train=1.6155  val=2.6675
+2026-04-22 20:48:01,979 | INFO | models |   [GRU-cv] Early stop at epoch 29
+2026-04-22 20:48:28,423 | INFO | models |   [GRU-cv] Epoch 020  train=1.4659  val=2.4303
+2026-04-22 20:48:35,132 | INFO | models |   [GRU-cv] Early stop at epoch 25
+2026-04-22 20:49:05,551 | INFO | models |   [GRU-cv] Epoch 020  train=1.4618  val=0.9145
+2026-04-22 20:49:11,562 | INFO | models |   [GRU-cv] Early stop at epoch 24
+2026-04-22 20:49:45,063 | INFO | models |   [GRU-cv] Epoch 020  train=1.3392  val=0.8053
+2026-04-22 20:49:51,716 | INFO | models |   [GRU-cv] Early stop at epoch 24
+2026-04-22 20:50:27,045 | INFO | models |   [GRU-cv] Epoch 020  train=1.2132  val=1.0144
+2026-04-22 20:50:39,799 | INFO | models |   [GRU-cv] Early stop at epoch 27
+2026-04-22 20:50:39,850 | INFO | models | GRU saved → D:\Disease_Outbreak\idsp_surveillance\models\gru_bundle.pth  (MAE=0.784)
+2026-04-22 20:50:39,855 | INFO | models | Report saved → reports\gru_report.txt
+2026-04-22 20:50:39,855 | INFO | models | ==================================================
+2026-04-22 20:50:39,855 | INFO | models | Training pipeline complete.
+2026-04-22 20:50:39,855 | INFO | models | Model comparison:
+2026-04-22 20:50:39,855 | INFO | models |   XGBOOST               MAE=0.7758  R2=0.7174  R2_log=0.7149
+2026-04-22 20:50:39,855 | INFO | models |   LSTM                  MAE=0.8011  R2=0.6249  R2_log=0.7083
+2026-04-22 20:50:39,855 | INFO | models |   GRU                   MAE=0.7844  R2=0.6364  R2_log=0.7107
+2026-04-25 04:00:21,561 - INFO - Loaded 16621 rows from data\cleaned\idsp_clean.csv
+2026-04-25 04:00:21,577 - INFO - State series: 12580 rows
+2026-04-25 04:00:21,602 - INFO - State series saved to data\processed\state_features.csv
+2026-04-25 04:00:21,610 - INFO - National series: 5005 rows | 22 diseases | years 2009�2025
+2026-04-25 04:00:21,641 - INFO - After completing index: 18986 rows
+2026-04-25 04:00:21,648 - INFO - Adding temporal features...
+2026-04-25 04:00:21,653 - INFO - Adding lag features...
+2026-04-25 04:00:21,665 - INFO - Adding rolling statistics...
+2026-04-25 04:00:21,714 - INFO - Adding ewma features...
+2026-04-25 04:00:21,731 - INFO - Adding trend features...
+2026-04-25 04:00:21,743 - INFO - Adding historical baselines...
+2026-04-25 04:00:22,299 - INFO - Adding consecutive rising...
+2026-04-25 04:00:22,311 - INFO - Adding advanced epidemiological...
+2026-04-25 04:00:22,637 - INFO - Advanced epidemiological features added. Shape: 18986 � 82
+2026-04-25 04:00:22,638 - INFO - Adding kaggle features...
+2026-04-25 04:00:22,660 - INFO - Dropped 22 warm-up rows (all lag features NaN)
+2026-04-25 04:00:23,350 - INFO - Feature matrix saved to data\processed\features.csv  (shape: 18964 � 85)
+2026-04-25 04:00:23,350 - INFO - ============================================================
+2026-04-25 04:00:23,350 - INFO - FEATURE ENGINEERING SUMMARY
+2026-04-25 04:00:23,350 - INFO -   Rows            : 18964
+2026-04-25 04:00:23,351 - INFO -   Feature count   : 78
+2026-04-25 04:00:23,351 - INFO -   Diseases        : 22
+2026-04-25 04:00:23,352 - INFO -   Year range      : 2009�2025
+2026-04-25 04:00:23,352 - INFO -   Lag windows     : [1, 2, 3, 4, 8, 12, 26, 52]
+2026-04-25 04:00:23,352 - INFO - ============================================================
+2026-04-25 04:00:53,274 | INFO | models | Loaded features: 18964 rows, 22 diseases
+2026-04-25 04:00:53,275 | INFO | models | ==================================================
+2026-04-25 04:00:53,275 | INFO | models | Training XGBoost (count:poisson) ...
+2026-04-25 04:00:53,446 | INFO | models | Optimizing XGBoost with Optuna (100 trials, log1p target)...
+2026-04-25 04:03:45,456 | INFO | models | Best XGB Params: {'n_estimators': 2567, 'max_depth': 3, 'learning_rate': 0.017708887161239105, 'subsample': 0.522652101931719, 'colsample_bytree': 0.3054995396908423, 'min_child_weight': 21, 'gamma': 0.06349719336533818, 'reg_alpha': 20.712914694722375, 'reg_lambda': 11.054666819078891, 'objective': 'reg:squarederror', 'random_state': 42, 'tree_method': 'hist', 'early_stopping_rounds': 100, 'eval_metric': 'mae'}
+2026-04-25 04:03:52,757 | INFO | models | XGBoost saved → D:\Disease_Outbreak5\models\xgb_bundle.pkl  (MAE=0.759)
+2026-04-25 04:03:52,786 | INFO | models | Report saved → reports\xgb_report.txt
+2026-04-25 04:03:52,787 | INFO | models | ==================================================
+2026-04-25 04:03:52,787 | INFO | models | Training LSTM ...
+2026-04-25 04:04:20,040 | INFO | models |   [LSTM] Epoch 020  train=1.0914  val=2.9254
+2026-04-25 04:04:23,815 | INFO | models |   [LSTM] Early stop at epoch 23
+2026-04-25 04:04:39,081 | INFO | models |   [LSTM-cv] Epoch 020  train=1.5480  val=3.1147
+2026-04-25 04:04:41,437 | INFO | models |   [LSTM-cv] Early stop at epoch 23
+2026-04-25 04:04:58,962 | INFO | models |   [LSTM-cv] Epoch 020  train=1.3397  val=2.6387
+2026-04-25 04:05:02,373 | INFO | models |   [LSTM-cv] Early stop at epoch 24
+2026-04-25 04:05:22,818 | INFO | models |   [LSTM-cv] Epoch 020  train=1.3330  val=1.0633
+2026-04-25 04:05:31,108 | INFO | models |   [LSTM-cv] Early stop at epoch 29
+2026-04-25 04:05:51,800 | INFO | models |   [LSTM-cv] Epoch 020  train=1.2738  val=0.7939
+2026-04-25 04:05:53,858 | INFO | models |   [LSTM-cv] Early stop at epoch 22
+2026-04-25 04:06:16,772 | INFO | models |   [LSTM-cv] Epoch 020  train=1.1404  val=0.9984
+2026-04-25 04:06:17,850 | INFO | models |   [LSTM-cv] Early stop at epoch 21
+2026-04-25 04:06:17,894 | INFO | models | LSTM saved → D:\Disease_Outbreak5\models\lstm_bundle.pth  (MAE=0.801)
+2026-04-25 04:06:17,899 | INFO | models | Report saved → reports\lstm_report.txt
+2026-04-25 04:06:17,900 | INFO | models | ==================================================
+2026-04-25 04:06:17,900 | INFO | models | Training GRU ...
+2026-04-25 04:06:59,823 | INFO | models |   [GRU] Epoch 020  train=1.2100  val=3.4083
+2026-04-25 04:07:22,336 | INFO | models |   [GRU] Early stop at epoch 31
+2026-04-25 04:07:47,204 | INFO | models |   [GRU-cv] Epoch 020  train=1.6155  val=2.6675
+2026-04-25 04:07:58,145 | INFO | models |   [GRU-cv] Early stop at epoch 29
+2026-04-25 04:08:26,264 | INFO | models |   [GRU-cv] Epoch 020  train=1.4659  val=2.4303
+2026-04-25 04:08:33,111 | INFO | models |   [GRU-cv] Early stop at epoch 25
+2026-04-25 04:09:03,941 | INFO | models |   [GRU-cv] Epoch 020  train=1.4618  val=0.9145
+2026-04-25 04:09:09,873 | INFO | models |   [GRU-cv] Early stop at epoch 24
+2026-04-25 04:09:42,598 | INFO | models |   [GRU-cv] Epoch 020  train=1.3392  val=0.8053
+2026-04-25 04:09:48,998 | INFO | models |   [GRU-cv] Early stop at epoch 24
+2026-04-25 04:10:24,589 | INFO | models |   [GRU-cv] Epoch 020  train=1.2132  val=1.0144
+2026-04-25 04:10:36,937 | INFO | models |   [GRU-cv] Early stop at epoch 27
+2026-04-25 04:10:36,982 | INFO | models | GRU saved → D:\Disease_Outbreak5\models\gru_bundle.pth  (MAE=0.784)
+2026-04-25 04:10:36,987 | INFO | models | Report saved → reports\gru_report.txt
+2026-04-25 04:10:36,988 | INFO | models | ==================================================
+2026-04-25 04:10:36,988 | INFO | models | Training pipeline complete.
+2026-04-25 04:10:36,988 | INFO | models | Model comparison:
+2026-04-25 04:10:36,989 | INFO | models |   XGBOOST               MAE=0.7589  R2=0.7236  R2_log=0.7142
+2026-04-25 04:10:36,989 | INFO | models |   LSTM                  MAE=0.8011  R2=0.6249  R2_log=0.7083
+2026-04-25 04:10:36,989 | INFO | models |   GRU                   MAE=0.7844  R2=0.6364  R2_log=0.7107

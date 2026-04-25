@@ -1,0 +1,22 @@
+{
+  "total_pdfs": 861,
+  "successful": 855,
+  "zero_rows": 6,
+  "failed": 0,
+  "total_rows": 40701,
+  "by_method": {
+    "header": 31759,
+    "rtl": 8942,
+    "text_fallback": 0
+  },
+  "timestamp": "2026-04-22T18:54:45.387732",
+  "output_path": "D:\\Disease_Outbreak\\idsp_surveillance\\data\\extracted\\raw_extracted.csv",
+  "dataframe_shape": [
+    40701,
+    17
+  ],
+  "year_range": [
+    2009,
+    2025
+  ]
+}

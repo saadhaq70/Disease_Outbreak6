@@ -1,0 +1,66 @@
+2026-04-22 18:56:02,231 - INFO - Starting cleaning pipeline for data/extracted/raw_extracted.csv
+2026-04-22 18:56:02,391 - INFO - Loaded 40701 records from data/extracted/raw_extracted.csv
+2026-04-22 18:56:02,391 - INFO - Initial rows: 40701
+2026-04-22 18:56:02,397 - INFO - Renamed column 'state_raw' to 'state'
+2026-04-22 18:56:02,402 - INFO - Renamed column 'district_raw' to 'district'
+2026-04-22 18:56:02,405 - INFO - Renamed column 'disease_raw' to 'disease'
+2026-04-22 18:56:02,408 - INFO - Renamed column 'cases_raw' to 'cases'
+2026-04-22 18:56:02,413 - INFO - Renamed column 'deaths_raw' to 'deaths'
+2026-04-22 18:56:02,417 - INFO - Renamed column 'start_date_raw' to 'outbreak_start_date'
+2026-04-22 18:56:02,421 - INFO - Renamed column 'report_date_raw' to 'reporting_date'
+2026-04-22 18:56:02,421 - INFO - Normalizing disease names...
+2026-04-22 18:56:03,916 - INFO - Normalizing state names...
+2026-04-22 18:56:04,271 - INFO - Cleaning cases and deaths...
+2026-04-22 18:56:04,334 - INFO - Cleaning dates...
+2026-04-22 18:56:06,434 - INFO - Removing rows with both cases and deaths as 0 or NaN...
+2026-04-22 18:56:06,452 - INFO - Removed 21238 rows with both cases and deaths as 0/NaN
+2026-04-22 18:56:06,452 - INFO - Applying biological reality filter for extreme outliers...
+2026-04-22 18:56:06,459 - INFO - Removed 186 rows due to impossible outlier values (>500k cases or >10k deaths)
+2026-04-22 18:56:06,459 - INFO - Deduplicating records...
+2026-04-22 18:56:06,459 - INFO - Before deduplication: 19277 records
+2026-04-22 18:56:06,504 - INFO - After deduplication: 16621 records (removed 2656 duplicates)
+2026-04-22 18:56:06,508 - INFO - Saving disease mapping to data\cleaned\disease_mapping.json
+2026-04-22 18:56:06,874 - INFO - Saving unmapped diseases to data\cleaned\unmapped_diseases.json
+2026-04-22 18:56:06,877 - INFO - Saving cleaned data to data/cleaned/idsp_clean.csv
+2026-04-22 18:56:07,058 - INFO - ==================================================
+2026-04-22 18:56:07,058 - INFO - CLEANING SUMMARY
+2026-04-22 18:56:07,058 - INFO - ==================================================
+2026-04-22 18:56:07,058 - INFO - Initial rows: 40701
+2026-04-22 18:56:07,059 - INFO - Final rows: 16621
+2026-04-22 18:56:07,059 - INFO - Rows removed: 24080
+2026-04-22 18:56:07,060 - INFO - 
+Top 10 diseases after normalization:
+2026-04-22 18:56:07,060 - INFO -   Other: 5368 rows
+2026-04-22 18:56:07,060 - INFO -   Food Poisoning: 2937 rows
+2026-04-22 18:56:07,061 - INFO -   Dengue: 1656 rows
+2026-04-22 18:56:07,061 - INFO -   Measles: 1495 rows
+2026-04-22 18:56:07,061 - INFO -   Chickenpox: 1463 rows
+2026-04-22 18:56:07,061 - INFO -   Hepatitis: 1061 rows
+2026-04-22 18:56:07,061 - INFO -   Cholera: 614 rows
+2026-04-22 18:56:07,061 - INFO -   Chikungunya: 465 rows
+2026-04-22 18:56:07,061 - INFO -   Malaria: 398 rows
+2026-04-22 18:56:07,061 - INFO -   Encephalitis: 313 rows
+2026-04-22 18:56:07,062 - INFO - 
+Top 10 states after normalization:
+2026-04-22 18:56:07,062 - INFO -   Maharashtra: 1569 rows
+2026-04-22 18:56:07,063 - INFO -   Kerala: 1388 rows
+2026-04-22 18:56:07,063 - INFO -   Karnataka: 1372 rows
+2026-04-22 18:56:07,063 - INFO -   Tamil Nadu: 1109 rows
+2026-04-22 18:56:07,063 - INFO -   Assam: 1022 rows
+2026-04-22 18:56:07,063 - INFO -   Bihar: 984 rows
+2026-04-22 18:56:07,063 - INFO -   Madhya Pradesh: 870 rows
+2026-04-22 18:56:07,063 - INFO -   Gujarat: 794 rows
+2026-04-22 18:56:07,063 - INFO -   West Bengal: 770 rows
+2026-04-22 18:56:07,063 - INFO -   Uttar Pradesh: 705 rows
+2026-04-22 18:56:07,063 - INFO - 
+Cases summary:
+2026-04-22 18:56:07,064 - INFO -   Total cases: 20902270.0
+2026-04-22 18:56:07,065 - INFO -   Average cases per outbreak: 1354.7
+2026-04-22 18:56:07,065 - INFO - 
+Deaths summary:
+2026-04-22 18:56:07,065 - INFO -   Total deaths: 426980.0
+2026-04-22 18:56:07,065 - INFO -   Outbreaks with deaths: 2943
+2026-04-22 18:56:07,065 - INFO - ==================================================
+2026-04-22 18:56:07,066 - INFO - Cleaning completed successfully!
+2026-04-22 18:56:07,066 - INFO - Output saved to: data/cleaned/idsp_clean.csv
+2026-04-22 18:56:07,066 - INFO - Disease mapping saved to: data/cleaned/disease_mapping.json
